@@ -67,8 +67,6 @@ done:
 # - a2: Endereço base da matriz C.
 # - a3: Dimensão da submatriz (N atual).
 # - a4: Dimensão da matriz original (N global).
-# Retorna:
-# - a2: Endereço base da matriz C (resultado).
 square_matrix_multiply_recursive:
 	# Caso recursivo.
 	li   t0, 1
