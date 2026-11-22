@@ -76,8 +76,8 @@ square_matrix_multiply_recursive:
 	# A, B e C são matrizes 1 x 1. Então, a multiplicação é simplesmente C[0][0] += A[0][0] * B[0][0].
 	lw   t0, 0(a0)       # t0 = A[0][0]
 	lw   t1, 0(a1)       # t1 = B[0][0]
-	mul  t2, t0, t1      # t2 = A[0][0] * B[0][0]
 	lw   t3, 0(a2)       # t3 = C[0][0]
+	mul  t2, t0, t1      # t2 = A[0][0] * B[0][0]
 	add  t3, t3, t2      # t3 = C[0][0] + A[0][0] * B[0][0]
 	sw   t3, 0(a2)       # C[0][0] = C[0][0] + A[0][0] * B[0][0]
 	ret
@@ -101,7 +101,7 @@ recursive:
 	sw   s1, 20(sp) # Endereço base da matriz B.
 	sw   s2, 16(sp) # Endereço base da matriz C.
 	sw   s3, 12(sp) # Dimensão da submatriz (N atual).
-	sw   s4, 8(sp)  # Dimensão da matriz original (N global).
+	sw   s4, 8(sp)  # Passo diagonal para acessar os blocos inferiores direitos.
 	sw   s5, 4(sp)  # Passo horizontal para acessar os blocos da direita.
 	sw   s6, 0(sp)  # Passo vertical para acessar os blocos de baixo.
 	# Essa questão de "direita" e "baixo" vem do fato de que esse algoritmo divide a matriz em
@@ -118,8 +118,6 @@ recursive:
 	mv   s2, a2
 	# Cálculo da dimensão da submatriz (N atual) e dos passos para acessar os blocos.
 	srli s3, a3, 1
-	# Preservação da largura total.
-	mv   s4, a4
 
 	# Cálcuo do deslocamento para a direita.
 	# É um shift para a esquerda de 2 bits porque cada elemento da matriz é uma word (4 bytes).
@@ -127,14 +125,13 @@ recursive:
 
 	# Cálculo do deslocamento para baixo.
 	# Multiuplica pela largura total da matriz para pular n/2 linhas para baixo.
-	mul  s6, s5, s4
+	mul  s6, s5, a4
+
+	# Cálculo do deslocamento diagonal.
+	add s4, s5, s6
 
 	# C11 += A11 * B11
-	mv   a0, s0
-	mv   a1, s1
-	mv   a2, s2
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C11 += A12 * B21
@@ -142,7 +139,6 @@ recursive:
 	add  a1, s1, s6
 	mv   a2, s2
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C12 += A11 * B12
@@ -150,16 +146,13 @@ recursive:
 	add  a1, s1, s5
 	add  a2, s2, s5
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C12 += A12 * B22
 	add  a0, s0, s5
-	add  t0, s5, s6
-	add  a1, s1, t0
+	add  a1, s1, s4
 	add  a2, s2, s5
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C21 += A21 * B11
@@ -167,34 +160,27 @@ recursive:
 	mv   a1, s1
 	add  a2, s2, s6
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C21 += A22 * B21
-	add  t0, s5, s6
-	add  a0, s0, t0
+	add  a0, s0, s4
 	add  a1, s1, s6
 	add  a2, s2, s6
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C22 += A21 * B12
 	add  a0, s0, s6
 	add  a1, s1, s5
-	add  t0, s5, s6
-	add  a2, s2, t0
+	add  a2, s2, s4
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# C22 += A22 * B22
-	add  t0, s5, s6
-	add  a0, s0, t0
-	add  a1, s1, t0
-	add  a2, s2, t0
+	add  a0, s0, s4
+	add  a1, s1, s4
+	add  a2, s2, s4
 	mv   a3, s3
-	mv   a4, s4
 	jal  ra, square_matrix_multiply_recursive
 
 	# Desalocando espaço na pilha e restaurando os registradores salvos.

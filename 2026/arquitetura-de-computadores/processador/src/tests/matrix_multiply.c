@@ -30,7 +30,7 @@ int matriz_C[N][N] = {0};
 * - n: Dimensão da matriz (N atual).
 * - N: Dimensão da matriz original (N global).
 */
-void square_matrix_multiply_recursive(int A[N][N], int B[N][N], int C[N][N], int n, int N) {
+void square_matrix_multiply_recursive(int A[N][N], int B[N][N], int C[N][N], int n, int n_global) {
         if (n == 1) {
                 C[0][0] += A[0][0] * B[0][0];
 
@@ -40,25 +40,25 @@ void square_matrix_multiply_recursive(int A[N][N], int B[N][N], int C[N][N], int
         int metade = n / 2;
 
         int passo_direita = metade;
-        int passo_baixo = metade * N;
+        int passo_baixo = metade * n_global;
         int passo_diagonal = passo_direita + passo_baixo;
 
         // C11 += A11 * B11
-        square_matrix_multiply_recursive(A, B, C, metade, N);
+        square_matrix_multiply_recursive(A, B, C, metade, n_global);
         // C11 += A12 * B21
-        square_matrix_multiply_recursive(A + passo_direita, B + passo_baixo, C, metade, N);
+        square_matrix_multiply_recursive(A + passo_direita, B + passo_baixo, C, metade, n_global);
         // C12 += A11 * B12
-        square_matrix_multiply_recursive(A, B + passo_direita, C + passo_direita, metade, N);
+        square_matrix_multiply_recursive(A, B + passo_direita, C + passo_direita, metade, n_global);
         // C12 += A12 * B22
-        square_matrix_multiply_recursive(A + passo_direita, B + passo_diagonal, C + passo_direita, metade, N);
+        square_matrix_multiply_recursive(A + passo_direita, B + passo_diagonal, C + passo_direita, metade, n_global);
         // C21 += A21 * B11
-        square_matrix_multiply_recursive(A + passo_baixo, B, C + passo_baixo, metade, N);
+        square_matrix_multiply_recursive(A + passo_baixo, B, C + passo_baixo, metade, n_global);
         // C21 += A22 * B21
-        square_matrix_multiply_recursive(A + passo_diagonal, B + passo_baixo, C + passo_baixo, metade, N);
+        square_matrix_multiply_recursive(A + passo_diagonal, B + passo_baixo, C + passo_baixo, metade, n_global);
         // C22 += A21 * B12
-        square_matrix_multiply_recursive(A + passo_baixo, B + passo_direita, C + passo_diagonal, metade, N);
+        square_matrix_multiply_recursive(A + passo_baixo, B + passo_direita, C + passo_diagonal, metade, n_global);
         // C22 += A22 * B22
-        square_matrix_multiply_recursive(A + passo_diagonal, B + passo_diagonal, C + passo_diagonal, metade, N);
+        square_matrix_multiply_recursive(A + passo_diagonal, B + passo_diagonal, C + passo_diagonal, metade, n_global);
 }
 
 int main() {
