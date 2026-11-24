@@ -12,9 +12,9 @@ module alu (
   logic isAddSub;
   logic slt;
 
-  // If alucontrol[0], then we have a subtraction, so we have to two's complement b.
+  // Invert b when alucontrol[0] is 1 (one's complement for sub/slt).
   assign condinvb = alucontrol[0] ? ~b : b;
-  // Result of addition or subtraction.
+  // Add alucontrol[0] as carry-in to complete two's complement on subtraction (a + ~b + 1 = a - b).
   assign sum = a + condinvb + alucontrol[0];
   // Overflow detection only for arithmetic operations.
   assign isAddSub = (~alucontrol[2] & ~alucontrol[1]) | (~alucontrol[1] & alucontrol[0]);
