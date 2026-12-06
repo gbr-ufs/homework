@@ -75,10 +75,11 @@ module datapath (
       ALUResult,
       Zero
   );
-  mux3 #(32) resultmux (
+  mux4 #(32) resultmux (
       ALUResult,
       ReadData,
       PCPlus4,
+      PCTarget,
       ResultSrc,
       Result
   );

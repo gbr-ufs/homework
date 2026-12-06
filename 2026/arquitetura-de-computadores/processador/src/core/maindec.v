@@ -23,6 +23,7 @@ module maindec (
       7'b1101111: controls = 13'b1_011_0_0_10_0_00_01;  // jal
       7'b1100111: controls = 13'b1_000_1_0_10_0_00_10;  // jalr
       7'b0110111: controls = 13'b1_100_1_0_00_0_11_00;  // lui
+      7'b0010111: controls = 13'b1_100_x_0_11_0_xx_00;  // auipc
       default:    controls = 13'bx_xxx_x_x_xx_x_xx_xx;  // Don't care.
     endcase
 endmodule
