@@ -43,6 +43,7 @@ module controller (
       3'b000:  TakeBranch = Zero;   // beq
       3'b001:  TakeBranch = ~Zero;  // bne
       3'b100:  TakeBranch = ~Zero;  // blt
+      3'b101:  TakeBranch = Zero;   // bge
       default: TakeBranch = 1'b0;
     endcase
 
