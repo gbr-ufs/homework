@@ -1,35 +1,38 @@
+`timescale 1ns/1ps
+`include "riscv_defs.vh"
+
 module dmem (
     input  logic        clk,
-    we,
+    input  logic        we,
     input  logic [ 2:0] funct3,
     input  logic [31:0] a,
-    wd,
+    input  logic [31:0] wd,
     output logic [31:0] rd
 );
-  logic [31:0] RAM[63:0];
+  logic [31:0] mem[0:2047];
+  logic [10:0] word_addr;
 
-  initial $readmemh("src/tests/matrix_multiply_data.txt", RAM);
-
-  assign rd = RAM[a[31:2]];  // Word aligned.
+  assign word_addr = a[12:2];
+  assign rd        = mem[word_addr];
 
   always_ff @(posedge clk)
     if (we) begin
       case (funct3)
         3'b000:  // sb
         case (a[1:0])
-          2'b00: RAM[a[31:2]] <= {RAM[a[31:2]][31:8], wd[7:0]};
-          2'b01: RAM[a[31:2]] <= {RAM[a[31:2]][31:16], wd[7:0], RAM[a[31:2]][7:0]};
-          2'b10: RAM[a[31:2]] <= {RAM[a[31:2]][31:24], wd[7:0], RAM[a[31:2]][15:0]};
-          2'b11: RAM[a[31:2]] <= {wd[7:0], RAM[a[31:2]][23:0]};
+          2'b00: mem[word_addr] <= {mem[word_addr][31:8], wd[7:0]};
+          2'b01: mem[word_addr] <= {mem[word_addr][31:16], wd[7:0], mem[word_addr][7:0]};
+          2'b10: mem[word_addr] <= {mem[word_addr][31:24], wd[7:0], mem[word_addr][15:0]};
+          2'b11: mem[word_addr] <= {wd[7:0], mem[word_addr][23:0]};
         endcase
         3'b001:  // sh
         case (a[1])
-          1'b0: RAM[a[31:2]] <= {RAM[a[31:2]][31:16], wd[15:0]};
-          1'b1: RAM[a[31:2]] <= {wd[15:0], RAM[a[31:2]][15:0]};
+          1'b0: mem[word_addr] <= {mem[word_addr][31:16], wd[15:0]};
+          1'b1: mem[word_addr] <= {wd[15:0], mem[word_addr][15:0]};
         endcase
         3'b010:  // sw
-        RAM[a[31:2]] <= wd;
-        default: RAM[a[31:2]] <= wd;
+        mem[word_addr] <= wd;
+        default: ;
       endcase
     end
 endmodule
