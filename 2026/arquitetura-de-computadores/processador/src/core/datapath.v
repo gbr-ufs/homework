@@ -5,7 +5,7 @@ module datapath (
     input logic [1:0] PCSrc,
     input logic ALUSrc,
     input logic RegWrite,
-    input logic [1:0] ImmSrc,
+    input logic [2:0] ImmSrc,
     input logic [3:0] ALUControl,
     output logic Zero,
     output logic [31:0] PC,

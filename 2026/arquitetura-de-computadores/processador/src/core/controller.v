@@ -10,7 +10,7 @@ module controller (
     output logic ALUSrc,
     output logic RegWrite,
     output logic [1:0] Jump,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic [3:0] ALUControl
 );
   logic [1:0] ALUOp;

@@ -21,7 +21,7 @@ module aludec (
         3'b111:  ALUControl = 4'b1001;  // bgeu (sltu)
         default: ALUControl = 4'b0001;  // beq, bne (sub)
       endcase
-      default:
+      2'b10:
       case (funct3)  // R-type or I-type ALU.
         3'b000:
         if (opb5 & funct7b0) ALUControl = 4'b0111;  // mul
@@ -38,5 +38,7 @@ module aludec (
         3'b111: ALUControl = 4'b0010;  // and, andi
         default: ALUControl = 4'bxxxx;  // Don't care.
       endcase
+      2'b11: ALUControl = 4'b1011;  // Pass B (lui).
+      default: ALUControl = 4'bxxxx;  // Don't care.
     endcase
 endmodule

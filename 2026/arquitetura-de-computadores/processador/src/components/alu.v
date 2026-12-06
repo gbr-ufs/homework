@@ -36,6 +36,7 @@ module alu (
       4'b1000: result = a ^ b;         // Bitwise XOR.
       4'b1001: result = {31'b0, a < b};         // Set on Less Than Unsigned.
       4'b1010: result = $signed(a) >>> b[4:0];  // Shift right arithmetic.
+      4'b1011: result = b;                      // Pass B (lui).
       default: result = 32'bx;                  // Don't care.
     endcase
 
