@@ -22,9 +22,7 @@ module aludec (
         else ALUControl = 4'b0000;  // add, addi
         3'b001: ALUControl = 4'b0100;  // sll, slli
         3'b010: ALUControl = 4'b0101;  // slt, slti
-        3'b011:
-        if (opb5) ALUControl = 4'b1001;  // sltu
-        else ALUControl = 4'bxxxx;
+        3'b011: ALUControl = 4'b1001;  // sltu, sltiu
         3'b100: ALUControl = 4'b1000;  // xor, xori
         3'b101: ALUControl = 4'b0110;  // srl, srli
         3'b110: ALUControl = 4'b0011;  // or, ori
