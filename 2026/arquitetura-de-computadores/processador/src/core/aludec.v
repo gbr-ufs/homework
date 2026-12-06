@@ -13,7 +13,11 @@ module aludec (
   always_comb
     case (ALUOp)
       2'b00: ALUControl = 4'b0000;  // Addition.
-      2'b01: ALUControl = 4'b0001;  // Subtraction.
+      2'b01:
+      case (funct3)  // Branches.
+        3'b100:  ALUControl = 4'b0101;  // blt (slt)
+        default: ALUControl = 4'b0001;  // beq, bne (sub)
+      endcase
       default:
       case (funct3)  // R-type or I-type ALU.
         3'b000:

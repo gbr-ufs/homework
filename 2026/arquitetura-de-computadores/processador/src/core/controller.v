@@ -40,8 +40,9 @@ module controller (
 
   always_comb
     case (funct3)
-      3'b000:  TakeBranch = Zero;  // beq
+      3'b000:  TakeBranch = Zero;   // beq
       3'b001:  TakeBranch = ~Zero;  // bne
+      3'b100:  TakeBranch = ~Zero;  // blt
       default: TakeBranch = 1'b0;
     endcase
 
