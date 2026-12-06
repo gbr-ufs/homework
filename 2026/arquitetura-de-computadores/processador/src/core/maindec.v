@@ -25,6 +25,7 @@ module maindec (
       7'b0110111: controls = 13'b1_100_1_0_00_0_11_00;  // lui
       7'b0010111: controls = 13'b1_100_x_0_11_0_xx_00;  // auipc
       7'b0001111: controls = 13'b0_000_0_0_00_0_00_00;  // fence (nop em ciclo único)
+      7'b1110011: controls = 13'b0_000_0_0_00_0_00_00;  // system (ecall)
       default:    controls = 13'bx_xxx_x_x_xx_x_xx_xx;  // Don't care.
     endcase
 endmodule

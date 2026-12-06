@@ -10,13 +10,14 @@ module riscvsingle (
 );
   logic [1:0] PCSrc, ResultSrc, Jump;
   logic [2:0] ImmSrc;
-  logic ALUSrc, RegWrite, Zero;
+  logic ALUSrc, RegWrite, Zero, Ecall;
   logic [3:0] ALUControl;
   controller c (
       Instr[6:0],
       Instr[14:12],
       Instr[30],
       Instr[25],
+      Instr[31:20],
       Zero,
       ResultSrc,
       MemWrite,
@@ -25,7 +26,8 @@ module riscvsingle (
       RegWrite,
       Jump,
       ImmSrc,
-      ALUControl
+      ALUControl,
+      Ecall
   );
   datapath dp (
       clk,

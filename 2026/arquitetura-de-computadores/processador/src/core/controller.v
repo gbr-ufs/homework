@@ -3,6 +3,7 @@ module controller (
     input logic [2:0] funct3,
     input logic funct7b5,
     input logic funct7b0,
+    input logic [11:0] imm12,
     input logic Zero,
     output logic [1:0] ResultSrc,
     output logic MemWrite,
@@ -11,7 +12,8 @@ module controller (
     output logic RegWrite,
     output logic [1:0] Jump,
     output logic [2:0] ImmSrc,
-    output logic [3:0] ALUControl
+    output logic [3:0] ALUControl,
+    output logic Ecall
 );
   logic [1:0] ALUOp;
   logic       Branch;
@@ -54,4 +56,6 @@ module controller (
     else if (Jump[0] | (Branch & TakeBranch))
       PCSrc = 2'b01;  // jal or taken branch (target = PCTarget)
     else PCSrc = 2'b00;  // PC + 4
+
+  assign Ecall = (op == 7'b1110011) & (funct3 == 3'b000) & (imm12 == 12'h000);
 endmodule
