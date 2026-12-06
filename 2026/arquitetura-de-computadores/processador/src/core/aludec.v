@@ -4,7 +4,7 @@ module aludec (
     input logic funct7b5,
     input logic funct7b0,
     input logic [1:0] ALUOp,
-    output logic [2:0] ALUControl
+    output logic [3:0] ALUControl
 );
   logic RtypeSub;
 
@@ -12,20 +12,23 @@ module aludec (
 
   always_comb
     case (ALUOp)
-      2'b00: ALUControl = 3'b000;  // Addition.
-      2'b01: ALUControl = 3'b001;  // Subtraction.
+      2'b00: ALUControl = 4'b0000;  // Addition.
+      2'b01: ALUControl = 4'b0001;  // Subtraction.
       default:
       case (funct3)  // R-type or I-type ALU.
         3'b000:
-        if (opb5 & funct7b0) ALUControl = 3'b111;  // mul
-        else if (RtypeSub) ALUControl = 3'b001;  // sub
-        else ALUControl = 3'b000;  // add, addi
-        3'b001: ALUControl = 3'b100;  // sll, slli
-        3'b010: ALUControl = 3'b101;  // slt, slti
-        3'b101: ALUControl = 3'b110;  // srl, srli
-        3'b110: ALUControl = 3'b011;  // or, ori
-        3'b111: ALUControl = 3'b010;  // and, andi
-        default: ALUControl = 3'bxxx;  // Don't care.
+        if (opb5 & funct7b0) ALUControl = 4'b0111;  // mul
+        else if (RtypeSub) ALUControl = 4'b0001;  // sub
+        else ALUControl = 4'b0000;  // add, addi
+        3'b001: ALUControl = 4'b0100;  // sll, slli
+        3'b010: ALUControl = 4'b0101;  // slt, slti
+        3'b100:
+        if (opb5) ALUControl = 4'b1000;  // xor
+        else ALUControl = 4'bxxxx;
+        3'b101: ALUControl = 4'b0110;  // srl, srli
+        3'b110: ALUControl = 4'b0011;  // or, ori
+        3'b111: ALUControl = 4'b0010;  // and, andi
+        default: ALUControl = 4'bxxxx;  // Don't care.
       endcase
     endcase
 endmodule

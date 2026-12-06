@@ -1,7 +1,7 @@
 module alu (
     input  logic [31:0] a,
     b,
-    input  logic [ 2:0] alucontrol,
+    input  logic [ 3:0] alucontrol,
     output logic [31:0] result,
     output logic        zero
 );
@@ -16,8 +16,8 @@ module alu (
   assign condinvb = alucontrol[0] ? ~b : b;
   // Add alucontrol[0] as carry-in to complete two's complement on subtraction (a + ~b + 1 = a - b).
   assign sum = a + condinvb + alucontrol[0];
-  // Overflow detection only for arithmetic operations.
-  assign isAddSub = (~alucontrol[2] & ~alucontrol[1]) | (~alucontrol[1] & alucontrol[0]);
+  // Overflow detection only for signed arithmetic operations (add, sub, slt).
+  assign isAddSub = ~alucontrol[3] & ((~alucontrol[2] & ~alucontrol[1]) | (~alucontrol[1] & alucontrol[0]));
   // Overflow flag.
   assign v = ~(alucontrol[0] ^ a[31] ^ b[31]) & (a[31] ^ sum[31]) & isAddSub;
   // Set on Less Than. The "^" is used to handle potential overflows.
@@ -25,15 +25,16 @@ module alu (
 
   always_comb
     case (alucontrol)
-      3'b000:  result = sum;          // Addition.
-      3'b001:  result = sum;          // Subtraction.
-      3'b010:  result = a & b;        // Bitwise AND.
-      3'b011:  result = a | b;        // Bitwise OR.
-      3'b100:  result = a << b[4:0];  // Shift left.
-      3'b101:  result = {31'b0, slt}; // Set on Less Than.
-      3'b110:  result = a >> b[4:0];  // Shift right.
-      3'b111:  result = a * b;        // Multiplication.
-      default: result = 32'bx;        // Don't care.
+      4'b0000: result = sum;           // Addition.
+      4'b0001: result = sum;           // Subtraction.
+      4'b0010: result = a & b;         // Bitwise AND.
+      4'b0011: result = a | b;         // Bitwise OR.
+      4'b0100: result = a << b[4:0];   // Shift left.
+      4'b0101: result = {31'b0, slt};  // Set on Less Than.
+      4'b0110: result = a >> b[4:0];   // Shift right logical.
+      4'b0111: result = a * b;         // Multiplication.
+      4'b1000: result = a ^ b;         // Bitwise XOR.
+      default: result = 32'bx;         // Don't care.
     endcase
 
   assign zero = (result == 32'b0);
