@@ -22,6 +22,11 @@ module dmem (
           2'b10: RAM[a[31:2]] <= {RAM[a[31:2]][31:24], wd[7:0], RAM[a[31:2]][15:0]};
           2'b11: RAM[a[31:2]] <= {wd[7:0], RAM[a[31:2]][23:0]};
         endcase
+        3'b001:  // sh
+        case (a[1])
+          1'b0: RAM[a[31:2]] <= {RAM[a[31:2]][31:16], wd[15:0]};
+          1'b1: RAM[a[31:2]] <= {wd[15:0], RAM[a[31:2]][15:0]};
+        endcase
         3'b010:  // sw
         RAM[a[31:2]] <= wd;
         default: RAM[a[31:2]] <= wd;
