@@ -1,29 +1,29 @@
+`timescale 1ns/1ps
 module datapath (
-    input logic clk,
-    reset,
-    input logic [1:0] ResultSrc,
-    input logic [1:0] PCSrc,
-    input logic ALUSrc,
-    input logic RegWrite,
-    input logic [2:0] ImmSrc,
-    input logic [3:0] ALUControl,
-    output logic Zero,
+    input  logic        clk,
+    input  logic        rst,
+    input  logic [ 1:0] ResultSrc,
+    input  logic [ 1:0] PCSrc,
+    input  logic        ALUSrc,
+    input  logic [ 2:0] ImmSrc,
+    input  logic [ 3:0] ALUControl,
+    output logic        Zero,
     output logic [31:0] PC,
-    input logic [31:0] Instr,
+    input  logic [31:0] Instr,
+    input  logic [31:0] SrcA,
+    input  logic [31:0] WriteData,
+    input  logic [31:0] LoadData,
     output logic [31:0] ALUResult,
-    WriteData,
-    input logic [31:0] ReadData
+    output logic [31:0] Result
 );
-  logic [31:0] PCNext, PCPlus4, PCTarget;
+  logic [31:0] PCNext, PCPlus4, PCTarget, JALRTarget;
   logic [31:0] ImmExt;
-  logic [31:0] SrcA, SrcB;
-  logic [31:0] LoadData;
-  logic [31:0] Result;
+  logic [31:0] SrcB;
 
   // NextPC logic.
   flopr #(32) pcreg (
       clk,
-      reset,
+      rst,
       PCNext,
       PC
   );
@@ -37,25 +37,16 @@ module datapath (
       ImmExt,
       PCTarget
   );
+  assign JALRTarget = {ALUResult[31:1], 1'b0};
   mux3 #(32) pcmux (
       PCPlus4,
       PCTarget,
-      ALUResult,
+      JALRTarget,
       PCSrc,
       PCNext
   );
 
-  // Register file logic.
-  regfile rf (
-      clk,
-      RegWrite,
-      Instr[19:15],
-      Instr[24:20],
-      Instr[11:7],
-      Result,
-      SrcA,
-      WriteData
-  );
+  // Immediate extension.
   extend ext (
       Instr[31:7],
       ImmSrc,
@@ -76,12 +67,8 @@ module datapath (
       ALUResult,
       Zero
   );
-  loadext ldext (
-      ReadData,
-      ALUResult[1:0],
-      Instr[14:12],
-      LoadData
-  );
+
+  // Writeback mux.
   mux4 #(32) resultmux (
       ALUResult,
       LoadData,
