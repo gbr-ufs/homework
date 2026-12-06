@@ -22,6 +22,7 @@ module loadext (
       3'b000:  loaddata = {{24{selected_byte[7]}}, selected_byte};   // lb
       3'b001:  loaddata = {{16{selected_half[15]}}, selected_half};  // lh
       3'b010:  loaddata = readdata;                                  // lw
+      3'b100:  loaddata = {24'b0, selected_byte};                    // lbu
       default: loaddata = readdata;
     endcase
 endmodule
