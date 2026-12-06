@@ -15,7 +15,7 @@ module maindec (
 
   always_comb
     case (op)
-      7'b0000011: controls = 13'b1_000_1_0_01_0_00_00;  // lw
+      7'b0000011: controls = 13'b1_000_1_0_01_0_00_00;  // load
       7'b0100011: controls = 13'b0_001_1_1_00_0_00_00;  // sw
       7'b0110011: controls = 13'b1_xxx_0_0_00_0_10_00;  // R-type
       7'b1100011: controls = 13'b0_010_0_0_00_1_01_00;  // branch

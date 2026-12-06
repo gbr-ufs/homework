@@ -17,6 +17,7 @@ module datapath (
   logic [31:0] PCNext, PCPlus4, PCTarget;
   logic [31:0] ImmExt;
   logic [31:0] SrcA, SrcB;
+  logic [31:0] LoadData;
   logic [31:0] Result;
 
   // NextPC logic.
@@ -75,9 +76,15 @@ module datapath (
       ALUResult,
       Zero
   );
+  loadext ldext (
+      ReadData,
+      ALUResult[1:0],
+      Instr[14:12],
+      LoadData
+  );
   mux4 #(32) resultmux (
       ALUResult,
-      ReadData,
+      LoadData,
       PCPlus4,
       PCTarget,
       ResultSrc,

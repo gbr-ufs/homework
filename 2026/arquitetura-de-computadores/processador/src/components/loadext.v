@@ -1,0 +1,23 @@
+module loadext (
+    input  logic [31:0] readdata,
+    input  logic [ 1:0] byte_offset,
+    input  logic [ 2:0] funct3,
+    output logic [31:0] loaddata
+);
+  logic [7:0] selected_byte;
+
+  always_comb
+    case (byte_offset)
+      2'b00: selected_byte = readdata[7:0];
+      2'b01: selected_byte = readdata[15:8];
+      2'b10: selected_byte = readdata[23:16];
+      2'b11: selected_byte = readdata[31:24];
+    endcase
+
+  always_comb
+    case (funct3)
+      3'b000:  loaddata = {{24{selected_byte[7]}}, selected_byte};  // lb
+      3'b010:  loaddata = readdata;                                 // lw
+      default: loaddata = readdata;
+    endcase
+endmodule
