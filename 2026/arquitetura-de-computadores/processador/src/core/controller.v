@@ -13,7 +13,8 @@ module controller (
     output logic [1:0] Jump,
     output logic [2:0] ImmSrc,
     output logic [3:0] ALUControl,
-    output logic Ecall
+    output logic Ecall,
+    output logic Ebreak
 );
   logic [1:0] ALUOp;
   logic       Branch;
@@ -57,5 +58,6 @@ module controller (
       PCSrc = 2'b01;  // jal or taken branch (target = PCTarget)
     else PCSrc = 2'b00;  // PC + 4
 
-  assign Ecall = (op == 7'b1110011) & (funct3 == 3'b000) & (imm12 == 12'h000);
+  assign Ecall  = (op == 7'b1110011) & (funct3 == 3'b000) & (imm12 == 12'h000);
+  assign Ebreak = (op == 7'b1110011) & (funct3 == 3'b000) & (imm12 == 12'h001);
 endmodule
