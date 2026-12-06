@@ -34,6 +34,7 @@ module alu (
       4'b0110: result = a >> b[4:0];   // Shift right logical.
       4'b0111: result = a * b;         // Multiplication.
       4'b1000: result = a ^ b;         // Bitwise XOR.
+      4'b1001: result = {31'b0, a < b}; // Set on Less Than Unsigned.
       default: result = 32'bx;         // Don't care.
     endcase
 
