@@ -23,6 +23,7 @@ module top (
   dmem dmem (
       clk,
       MemWrite,
+      Instr[14:12],
       DataAdr,
       WriteData,
       ReadData
