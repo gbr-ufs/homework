@@ -45,6 +45,7 @@ module controller (
       3'b100:  TakeBranch = ~Zero;  // blt
       3'b101:  TakeBranch = Zero;   // bge
       3'b110:  TakeBranch = ~Zero;  // bltu
+      3'b111:  TakeBranch = Zero;   // bgeu
       default: TakeBranch = 1'b0;
     endcase
 
