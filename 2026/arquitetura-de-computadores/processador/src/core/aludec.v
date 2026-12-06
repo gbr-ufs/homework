@@ -17,6 +17,7 @@ module aludec (
       case (funct3)  // Branches.
         3'b100:  ALUControl = 4'b0101;  // blt (slt)
         3'b101:  ALUControl = 4'b0101;  // bge (slt)
+        3'b110:  ALUControl = 4'b1001;  // bltu (sltu)
         default: ALUControl = 4'b0001;  // beq, bne (sub)
       endcase
       default:
