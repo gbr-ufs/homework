@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module flopenr #(
     parameter WIDTH = 8
 ) (

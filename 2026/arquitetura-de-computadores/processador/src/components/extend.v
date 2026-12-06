@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module extend (
     input  logic [31:7] instr,
     input  logic [ 2:0] immsrc,

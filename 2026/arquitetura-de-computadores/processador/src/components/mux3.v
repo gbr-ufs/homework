@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module mux3 #(
     parameter WIDTH = 8
 ) (
