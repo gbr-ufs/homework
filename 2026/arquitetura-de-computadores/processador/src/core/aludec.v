@@ -46,7 +46,9 @@ module aludec (
         3'b110:
         if (opb5 & funct7b0) ALUControl = 5'b10001;  // rem
         else ALUControl = 5'b00011;  // or, ori
-        3'b111: ALUControl = 5'b00010;  // and, andi
+        3'b111:
+        if (opb5 & funct7b0) ALUControl = 5'b10010;  // remu
+        else ALUControl = 5'b00010;  // and, andi
         default: ALUControl = 5'bxxxxx;  // Don't care.
       endcase
       2'b11: ALUControl = 5'b01011;  // Pass B (lui).

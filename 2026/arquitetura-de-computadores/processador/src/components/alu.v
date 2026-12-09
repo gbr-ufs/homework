@@ -69,6 +69,10 @@ module alu (
         else if (a == 32'h8000_0000 && b == 32'hFFFF_FFFF) result = 32'b0;
         else result = $signed(a) % $signed(b);
       end
+      5'b10010: begin                             // Unsigned remainder.
+        if (b == 32'b0) result = a;
+        else result = a % b;
+      end
       default:  result = 32'bx;                   // Don't care.
     endcase
 
