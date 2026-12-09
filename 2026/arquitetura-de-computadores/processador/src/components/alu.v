@@ -11,6 +11,8 @@ module alu (
   logic v;
   logic isAddSub;
   logic slt;
+  logic signed [63:0] mul_ss;
+  logic [31:0] mulh;
 
   // Invert b when alucontrol[0] is 1 (one's complement for sub/slt).
   assign condinvb = alucontrol[0] ? ~b : b;
@@ -22,6 +24,9 @@ module alu (
   assign v = ~(alucontrol[0] ^ a[31] ^ b[31]) & (a[31] ^ sum[31]) & isAddSub;
   // Set on Less Than. The "^" is used to handle potential overflows.
   assign slt = sum[31] ^ v;
+  // 64-bit signed x signed multiplication (upper 32 bits for mulh).
+  assign mul_ss = $signed({{32{a[31]}}, a}) * $signed({{32{b[31]}}, b});
+  assign mulh = mul_ss[63:32];
 
   always_comb
     case (alucontrol)
@@ -37,6 +42,7 @@ module alu (
       4'b1001: result = {31'b0, a < b};         // Set on Less Than Unsigned.
       4'b1010: result = $signed(a) >>> b[4:0];  // Shift right arithmetic.
       4'b1011: result = b;                      // Pass B (lui).
+      4'b1100: result = mulh;                   // Multiplication high (signed x signed).
       default: result = 32'bx;                  // Don't care.
     endcase
 

@@ -27,7 +27,9 @@ module aludec (
         if (opb5 & funct7b0) ALUControl = 4'b0111;  // mul
         else if (RtypeSub) ALUControl = 4'b0001;  // sub
         else ALUControl = 4'b0000;  // add, addi
-        3'b001: ALUControl = 4'b0100;  // sll, slli
+        3'b001:
+        if (opb5 & funct7b0) ALUControl = 4'b1100;  // mulh
+        else ALUControl = 4'b0100;  // sll, slli
         3'b010: ALUControl = 4'b0101;  // slt, slti
         3'b011: ALUControl = 4'b1001;  // sltu, sltiu
         3'b100: ALUControl = 4'b1000;  // xor, xori
