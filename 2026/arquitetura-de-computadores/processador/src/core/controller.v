@@ -12,7 +12,7 @@ module controller (
     output logic RegWrite,
     output logic [1:0] Jump,
     output logic [2:0] ImmSrc,
-    output logic [3:0] ALUControl,
+    output logic [4:0] ALUControl,
     output logic Ecall,
     output logic Ebreak
 );

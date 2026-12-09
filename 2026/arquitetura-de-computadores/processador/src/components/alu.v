@@ -1,7 +1,7 @@
 module alu (
     input  logic [31:0] a,
     b,
-    input  logic [ 3:0] alucontrol,
+    input  logic [ 4:0] alucontrol,
     output logic [31:0] result,
     output logic        zero
 );
@@ -23,7 +23,7 @@ module alu (
   // Add alucontrol[0] as carry-in to complete two's complement on subtraction (a + ~b + 1 = a - b).
   assign sum = a + condinvb + alucontrol[0];
   // Overflow detection only for signed arithmetic operations (add, sub, slt).
-  assign isAddSub = ~alucontrol[3] & ((~alucontrol[2] & ~alucontrol[1]) | (~alucontrol[1] & alucontrol[0]));
+  assign isAddSub = ~alucontrol[4] & ~alucontrol[3] & ((~alucontrol[2] & ~alucontrol[1]) | (~alucontrol[1] & alucontrol[0]));
   // Overflow flag.
   assign v = ~(alucontrol[0] ^ a[31] ^ b[31]) & (a[31] ^ sum[31]) & isAddSub;
   // Set on Less Than. The "^" is used to handle potential overflows.
@@ -40,27 +40,31 @@ module alu (
 
   always_comb
     case (alucontrol)
-      4'b0000: result = sum;           // Addition.
-      4'b0001: result = sum;           // Subtraction.
-      4'b0010: result = a & b;         // Bitwise AND.
-      4'b0011: result = a | b;         // Bitwise OR.
-      4'b0100: result = a << b[4:0];   // Shift left.
-      4'b0101: result = {31'b0, slt};  // Set on Less Than.
-      4'b0110: result = a >> b[4:0];   // Shift right logical.
-      4'b0111: result = a * b;         // Multiplication.
-      4'b1000: result = a ^ b;         // Bitwise XOR.
-      4'b1001: result = {31'b0, a < b};         // Set on Less Than Unsigned.
-      4'b1010: result = $signed(a) >>> b[4:0];  // Shift right arithmetic.
-      4'b1011: result = b;                      // Pass B (lui).
-      4'b1100: result = mulh;                   // Multiplication high (signed x signed).
-      4'b1101: result = mulhsu;                 // Multiplication high (signed x unsigned).
-      4'b1110: result = mulhu;                  // Multiplication high (unsigned x unsigned).
-      4'b1111: begin                            // Signed division.
+      5'b00000: result = sum;                     // Addition.
+      5'b00001: result = sum;                     // Subtraction.
+      5'b00010: result = a & b;                   // Bitwise AND.
+      5'b00011: result = a | b;                   // Bitwise OR.
+      5'b00100: result = a << b[4:0];             // Shift left.
+      5'b00101: result = {31'b0, slt};            // Set on Less Than.
+      5'b00110: result = a >> b[4:0];             // Shift right logical.
+      5'b00111: result = a * b;                   // Multiplication.
+      5'b01000: result = a ^ b;                   // Bitwise XOR.
+      5'b01001: result = {31'b0, a < b};          // Set on Less Than Unsigned.
+      5'b01010: result = $signed(a) >>> b[4:0];   // Shift right arithmetic.
+      5'b01011: result = b;                       // Pass B (lui).
+      5'b01100: result = mulh;                    // Multiplication high (signed x signed).
+      5'b01101: result = mulhsu;                  // Multiplication high (signed x unsigned).
+      5'b01110: result = mulhu;                   // Multiplication high (unsigned x unsigned).
+      5'b01111: begin                             // Signed division.
         if (b == 32'b0) result = 32'hFFFF_FFFF;
         else if (a == 32'h8000_0000 && b == 32'hFFFF_FFFF) result = 32'h8000_0000;
         else result = $signed(a) / $signed(b);
       end
-      default: result = 32'bx;                  // Don't care.
+      5'b10000: begin                             // Unsigned division.
+        if (b == 32'b0) result = 32'hFFFF_FFFF;
+        else result = a / b;
+      end
+      default:  result = 32'bx;                   // Don't care.
     endcase
 
   assign zero = (result == 32'b0);

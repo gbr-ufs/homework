@@ -11,7 +11,7 @@ module riscvsingle (
   logic [1:0] PCSrc, ResultSrc, Jump;
   logic [2:0] ImmSrc;
   logic ALUSrc, RegWrite, Zero, Ecall, Ebreak;
-  logic [3:0] ALUControl;
+  logic [4:0] ALUControl;
   controller c (
       Instr[6:0],
       Instr[14:12],
