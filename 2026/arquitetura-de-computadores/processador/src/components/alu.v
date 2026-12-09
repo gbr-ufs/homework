@@ -55,6 +55,11 @@ module alu (
       4'b1100: result = mulh;                   // Multiplication high (signed x signed).
       4'b1101: result = mulhsu;                 // Multiplication high (signed x unsigned).
       4'b1110: result = mulhu;                  // Multiplication high (unsigned x unsigned).
+      4'b1111: begin                            // Signed division.
+        if (b == 32'b0) result = 32'hFFFF_FFFF;
+        else if (a == 32'h8000_0000 && b == 32'hFFFF_FFFF) result = 32'h8000_0000;
+        else result = $signed(a) / $signed(b);
+      end
       default: result = 32'bx;                  // Don't care.
     endcase
 
