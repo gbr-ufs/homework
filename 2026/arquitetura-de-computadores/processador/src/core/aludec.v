@@ -33,7 +33,9 @@ module aludec (
         3'b010:
         if (opb5 & funct7b0) ALUControl = 4'b1101;  // mulhsu
         else ALUControl = 4'b0101;  // slt, slti
-        3'b011: ALUControl = 4'b1001;  // sltu, sltiu
+        3'b011:
+        if (opb5 & funct7b0) ALUControl = 4'b1110;  // mulhu
+        else ALUControl = 4'b1001;  // sltu, sltiu
         3'b100: ALUControl = 4'b1000;  // xor, xori
         3'b101:
         if (funct7b5) ALUControl = 4'b1010;  // sra, srai

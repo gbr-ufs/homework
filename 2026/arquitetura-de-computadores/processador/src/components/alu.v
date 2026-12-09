@@ -15,6 +15,8 @@ module alu (
   logic [31:0] mulh;
   logic signed [63:0] mul_su;
   logic [31:0] mulhsu;
+  logic [63:0] mul_uu;
+  logic [31:0] mulhu;
 
   // Invert b when alucontrol[0] is 1 (one's complement for sub/slt).
   assign condinvb = alucontrol[0] ? ~b : b;
@@ -32,6 +34,9 @@ module alu (
   // 64-bit signed x unsigned multiplication (upper 32 bits for mulhsu).
   assign mul_su = $signed({{32{a[31]}}, a}) * $signed({32'b0, b});
   assign mulhsu = mul_su[63:32];
+  // 64-bit unsigned x unsigned multiplication (upper 32 bits for mulhu).
+  assign mul_uu = {32'b0, a} * {32'b0, b};
+  assign mulhu = mul_uu[63:32];
 
   always_comb
     case (alucontrol)
@@ -49,6 +54,7 @@ module alu (
       4'b1011: result = b;                      // Pass B (lui).
       4'b1100: result = mulh;                   // Multiplication high (signed x signed).
       4'b1101: result = mulhsu;                 // Multiplication high (signed x unsigned).
+      4'b1110: result = mulhu;                  // Multiplication high (unsigned x unsigned).
       default: result = 32'bx;                  // Don't care.
     endcase
 
