@@ -43,7 +43,9 @@ module aludec (
         if (opb5 & funct7b0) ALUControl = 5'b10000;  // divu
         else if (funct7b5) ALUControl = 5'b01010;  // sra, srai
         else ALUControl = 5'b00110;  // srl, srli
-        3'b110: ALUControl = 5'b00011;  // or, ori
+        3'b110:
+        if (opb5 & funct7b0) ALUControl = 5'b10001;  // rem
+        else ALUControl = 5'b00011;  // or, ori
         3'b111: ALUControl = 5'b00010;  // and, andi
         default: ALUControl = 5'bxxxxx;  // Don't care.
       endcase
