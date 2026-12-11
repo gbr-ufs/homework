@@ -21,18 +21,18 @@ int matriz_B[N][N] = {
 int matriz_C[N][N] = {0};
 
 /**
-* Função recursiva para multiplicação de matrizes quadradas
+* Função recursiva para multiplicação de matrizes quadradas.
 *
 * Argumentos:
 * - A: Ponteiro para a primeira matriz.
 * - B: Ponteiro para a segunda matriz.
 * - C: Ponteiro para a matriz de resultado.
 * - n: Dimensão da matriz (N atual).
-* - N: Dimensão da matriz original (N global).
+* - n_global: Dimensão da matriz original (N global).
 */
-void square_matrix_multiply_recursive(int A[N][N], int B[N][N], int C[N][N], int n, int n_global) {
+void square_matrix_multiply_recursive(int *A, int *B, int *C, int n, int n_global) {
         if (n == 1) {
-                C[0][0] += A[0][0] * B[0][0];
+                C[0] += A[0] * B[0];
 
                 return;
         }
@@ -62,7 +62,18 @@ void square_matrix_multiply_recursive(int A[N][N], int B[N][N], int C[N][N], int
 }
 
 int main() {
-        square_matrix_multiply_recursive(matriz_A, matriz_B, matriz_C, N, N);
+        square_matrix_multiply_recursive(&matriz_A[0][0], &matriz_B[0][0], &matriz_C[0][0], N, N);
+
+        for (int i = 0; i < N; i++) {
+                for (int j = 0; j < N; j++) {
+                        printf("%d", matriz_C[i][j]);
+
+                        if (j + 1 < N) {
+                                printf(" ");
+                        }
+                }
+                printf("\n");
+        }
 
         return 0;
 }
