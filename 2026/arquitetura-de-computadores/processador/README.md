@@ -1,26 +1,11 @@
-# Processador RISC-V (Ciclo Único)
+# Processador RV32IM de Ciclo Único
 
-Implementação em SystemVerilog de um microprocessador de ciclo único baseado na Seção 7.6.1 do livro *Digital Design and Computer Architecture: RISC-V Edition*, expandido para suportar o conjunto completo **RV32IM**.
+Projeto da disciplina **COMP0415 — Arquitetura de Computadores** (UFS / DCOMP — 2026.2).
+
+- **Nome:** Gabriel Santos de Souza
+- **Matrícula:** 202500068766
+- **Ferramentas utilizadas:** Icarus Verilog `13.0` (`iverilog -g2012 -Wall`, `vvp`), Verilator `5.054` (lint), RARS `1.6`
 
 ## Arquitetura
 
-Seguindo a nomenclatura padrão do RISC-V, este processador implementa a arquitetura **RV32IM**:
-
-- **RV**: RISC-V.
-- **32**: Registradores e barramentos de 32 bits.
-- **I**: Conjunto base de instruções inteiras (RV32I).
-- **M**: Extensão padrão de multiplicação e divisão de inteiros (RV32M).
-
-## Execução
-
-Para compilar e executar a simulação do *testbench*:
-
-```bash
-make
-```
-
-Para remover o binário gerado pela simulação:
-
-```bash
-make clean
-```
+Processador RISC-V de ciclo único estendido para suportar a **extensão RV32M** em ciclo único.
